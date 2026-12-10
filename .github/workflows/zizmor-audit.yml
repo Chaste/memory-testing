@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: '15 3 * * 1'  # Every Monday at 03:15 AM UTC
   workflow_dispatch:
+  # Also audit every change to the workflows, before and after it is merged
+  pull_request:
+    paths:
+      - ".github/**"
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/**"
 
 permissions:
   contents: read
