@@ -1,0 +1,268 @@
+==19502== Memcheck, a memory error detector
+==19502== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==19502== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==19502== Command: /home/runner/work/Chaste/Chaste/Chaste/chaste-build-dir/cell_based/test/TestCreatingAndUsingANewCellMutationStateTutorial -malloc_debug -malloc_dump -memory_info
+==19502== Parent PID: 17198
+==19502== 
+==19502== 
+==19502== FILE DESCRIPTORS: 11 open (6 inherited) at exit.
+==19502== Open file descriptor 10: /dev/shm/open_mpi.0000
+==19502==    at 0x132F34B6: __open_nocancel (open64_nocancel.c:39)
+==19502==    by 0x13277A03: shm_open@@GLIBC_2.34 (shm_open.c:46)
+==19502==    by 0x188E689E: opal_shmem_posix_shm_open (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x188E6A71: ??? (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x188E5C38: ??? (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x188E5F97: opal_shmem_base_select (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x187B5159: opal_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x108FA0E7: ompi_rte_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x108FF49F: ??? (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x109002C3: ompi_mpi_instance_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x108F718F: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x10931627: PMPI_Init_thread (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0xF8FB446: PetscInitialize (in /usr/lib/x86_64-linux-gnu/libpetsc_real.so.3.24.4)
+==19502==    by 0xEFC4668: PetscSetupUtils::InitialisePetsc() (PetscSetupUtils.cpp:80)
+==19502==    by 0xEFC46B7: PetscSetupUtils::CommonSetup() (PetscSetupUtils.cpp:88)
+==19502==    by 0x405A843: PetscSetup::setUpWorld() (FakePetscSetup.hpp:70)
+==19502==    by 0x40545E1: CxxTest::RealWorldDescription::setUp() (RealDescriptions.cpp:266)
+==19502==    by 0x40579FE: CxxTest::TestRunner::runWorld() (TestRunner.h:43)
+==19502==    by 0x4057822: CxxTest::TestRunner::runAllTests(CxxTest::TestListener&) (TestRunner.h:23)
+==19502==    by 0x4057FCB: CxxTest::ErrorFormatter::run() (ErrorFormatter.h:47)
+==19502==    by 0x4052609: main (TestCreatingAndUsingANewCellMutationStateTutorial.cpp:19)
+==19502== 
+{
+   <insert_a_suppression_name_here>
+   CoreError:FdNotClosed
+   fun:__open_nocancel
+   fun:shm_open@@GLIBC_2.34
+   fun:opal_shmem_posix_shm_open
+   obj:/usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5
+   obj:/usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5
+   fun:opal_shmem_base_select
+   fun:opal_init
+   fun:ompi_rte_init
+   obj:/usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7
+   fun:ompi_mpi_instance_init
+   fun:ompi_mpi_init
+   fun:PMPI_Init_thread
+   fun:PetscInitialize
+   fun:_ZN15PetscSetupUtils15InitialisePetscEv
+   fun:_ZN15PetscSetupUtils11CommonSetupEv
+   fun:_ZN10PetscSetup10setUpWorldEv
+   fun:_ZN7CxxTest20RealWorldDescription5setUpEv
+   fun:_ZN7CxxTest10TestRunner8runWorldEv
+   fun:_ZN7CxxTest10TestRunner11runAllTestsERNS_12TestListenerE
+   fun:_ZN7CxxTest14ErrorFormatter3runEv
+   fun:main
+}
+==19502== Open file descriptor 9:
+==19502==    at 0x1330194B: eventfd (syscall-template.S:120)
+==19502==    by 0x18946188: evutil_eventfd_ (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x18944395: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x18944704: evthread_make_base_notifiable (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x189449F1: event_base_new_with_config (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x188AB0D7: opal_event_base_create (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x188AB1E8: opal_event_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x187B5120: opal_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x108FA0E7: ompi_rte_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x108FF49F: ??? (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x109002C3: ompi_mpi_instance_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x108F718F: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x10931627: PMPI_Init_thread (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0xF8FB446: PetscInitialize (in /usr/lib/x86_64-linux-gnu/libpetsc_real.so.3.24.4)
+==19502==    by 0xEFC4668: PetscSetupUtils::InitialisePetsc() (PetscSetupUtils.cpp:80)
+==19502==    by 0xEFC46B7: PetscSetupUtils::CommonSetup() (PetscSetupUtils.cpp:88)
+==19502==    by 0x405A843: PetscSetup::setUpWorld() (FakePetscSetup.hpp:70)
+==19502==    by 0x40545E1: CxxTest::RealWorldDescription::setUp() (RealDescriptions.cpp:266)
+==19502==    by 0x40579FE: CxxTest::TestRunner::runWorld() (TestRunner.h:43)
+==19502==    by 0x4057822: CxxTest::TestRunner::runAllTests(CxxTest::TestListener&) (TestRunner.h:23)
+==19502==    by 0x4057FCB: CxxTest::ErrorFormatter::run() (ErrorFormatter.h:47)
+==19502==    by 0x4052609: main (TestCreatingAndUsingANewCellMutationStateTutorial.cpp:19)
+==19502== 
+{
+   <insert_a_suppression_name_here>
+   CoreError:FdNotClosed
+   fun:eventfd
+   fun:evutil_eventfd_
+   obj:/usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1
+   fun:evthread_make_base_notifiable
+   fun:event_base_new_with_config
+   fun:opal_event_base_create
+   fun:opal_event_init
+   fun:opal_init
+   fun:ompi_rte_init
+   obj:/usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7
+   fun:ompi_mpi_instance_init
+   fun:ompi_mpi_init
+   fun:PMPI_Init_thread
+   fun:PetscInitialize
+   fun:_ZN15PetscSetupUtils15InitialisePetscEv
+   fun:_ZN15PetscSetupUtils11CommonSetupEv
+   fun:_ZN10PetscSetup10setUpWorldEv
+   fun:_ZN7CxxTest20RealWorldDescription5setUpEv
+   fun:_ZN7CxxTest10TestRunner8runWorldEv
+   fun:_ZN7CxxTest10TestRunner11runAllTestsERNS_12TestListenerE
+   fun:_ZN7CxxTest14ErrorFormatter3runEv
+   fun:main
+}
+==19502== Open file descriptor 8:
+==19502==    at 0x132F223B: pipe2 (syscall-template.S:120)
+==19502==    by 0x18945F87: evutil_make_internal_pipe_ (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x18948579: evsig_init_ (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x18948774: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x189448AA: event_base_new_with_config (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x188AB0D7: opal_event_base_create (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x188AB1E8: opal_event_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x187B5120: opal_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x108FA0E7: ompi_rte_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x108FF49F: ??? (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x109002C3: ompi_mpi_instance_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x108F718F: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x10931627: PMPI_Init_thread (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0xF8FB446: PetscInitialize (in /usr/lib/x86_64-linux-gnu/libpetsc_real.so.3.24.4)
+==19502==    by 0xEFC4668: PetscSetupUtils::InitialisePetsc() (PetscSetupUtils.cpp:80)
+==19502==    by 0xEFC46B7: PetscSetupUtils::CommonSetup() (PetscSetupUtils.cpp:88)
+==19502==    by 0x405A843: PetscSetup::setUpWorld() (FakePetscSetup.hpp:70)
+==19502==    by 0x40545E1: CxxTest::RealWorldDescription::setUp() (RealDescriptions.cpp:266)
+==19502==    by 0x40579FE: CxxTest::TestRunner::runWorld() (TestRunner.h:43)
+==19502==    by 0x4057822: CxxTest::TestRunner::runAllTests(CxxTest::TestListener&) (TestRunner.h:23)
+==19502==    by 0x4057FCB: CxxTest::ErrorFormatter::run() (ErrorFormatter.h:47)
+==19502==    by 0x4052609: main (TestCreatingAndUsingANewCellMutationStateTutorial.cpp:19)
+==19502== 
+{
+   <insert_a_suppression_name_here>
+   CoreError:FdNotClosed
+   fun:pipe2
+   fun:evutil_make_internal_pipe_
+   fun:evsig_init_
+   obj:/usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1
+   fun:event_base_new_with_config
+   fun:opal_event_base_create
+   fun:opal_event_init
+   fun:opal_init
+   fun:ompi_rte_init
+   obj:/usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7
+   fun:ompi_mpi_instance_init
+   fun:ompi_mpi_init
+   fun:PMPI_Init_thread
+   fun:PetscInitialize
+   fun:_ZN15PetscSetupUtils15InitialisePetscEv
+   fun:_ZN15PetscSetupUtils11CommonSetupEv
+   fun:_ZN10PetscSetup10setUpWorldEv
+   fun:_ZN7CxxTest20RealWorldDescription5setUpEv
+   fun:_ZN7CxxTest10TestRunner8runWorldEv
+   fun:_ZN7CxxTest10TestRunner11runAllTestsERNS_12TestListenerE
+   fun:_ZN7CxxTest14ErrorFormatter3runEv
+   fun:main
+}
+==19502== Open file descriptor 7:
+==19502==    at 0x132F223B: pipe2 (syscall-template.S:120)
+==19502==    by 0x18945F87: evutil_make_internal_pipe_ (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x18948579: evsig_init_ (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x18948774: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x189448AA: event_base_new_with_config (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x188AB0D7: opal_event_base_create (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x188AB1E8: opal_event_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x187B5120: opal_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x108FA0E7: ompi_rte_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x108FF49F: ??? (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x109002C3: ompi_mpi_instance_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x108F718F: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x10931627: PMPI_Init_thread (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0xF8FB446: PetscInitialize (in /usr/lib/x86_64-linux-gnu/libpetsc_real.so.3.24.4)
+==19502==    by 0xEFC4668: PetscSetupUtils::InitialisePetsc() (PetscSetupUtils.cpp:80)
+==19502==    by 0xEFC46B7: PetscSetupUtils::CommonSetup() (PetscSetupUtils.cpp:88)
+==19502==    by 0x405A843: PetscSetup::setUpWorld() (FakePetscSetup.hpp:70)
+==19502==    by 0x40545E1: CxxTest::RealWorldDescription::setUp() (RealDescriptions.cpp:266)
+==19502==    by 0x40579FE: CxxTest::TestRunner::runWorld() (TestRunner.h:43)
+==19502==    by 0x4057822: CxxTest::TestRunner::runAllTests(CxxTest::TestListener&) (TestRunner.h:23)
+==19502==    by 0x4057FCB: CxxTest::ErrorFormatter::run() (ErrorFormatter.h:47)
+==19502==    by 0x4052609: main (TestCreatingAndUsingANewCellMutationStateTutorial.cpp:19)
+==19502== 
+{
+   <insert_a_suppression_name_here>
+   CoreError:FdNotClosed
+   fun:pipe2
+   fun:evutil_make_internal_pipe_
+   fun:evsig_init_
+   obj:/usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1
+   fun:event_base_new_with_config
+   fun:opal_event_base_create
+   fun:opal_event_init
+   fun:opal_init
+   fun:ompi_rte_init
+   obj:/usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7
+   fun:ompi_mpi_instance_init
+   fun:ompi_mpi_init
+   fun:PMPI_Init_thread
+   fun:PetscInitialize
+   fun:_ZN15PetscSetupUtils15InitialisePetscEv
+   fun:_ZN15PetscSetupUtils11CommonSetupEv
+   fun:_ZN10PetscSetup10setUpWorldEv
+   fun:_ZN7CxxTest20RealWorldDescription5setUpEv
+   fun:_ZN7CxxTest10TestRunner8runWorldEv
+   fun:_ZN7CxxTest10TestRunner11runAllTestsERNS_12TestListenerE
+   fun:_ZN7CxxTest14ErrorFormatter3runEv
+   fun:main
+}
+==19502== Open file descriptor 6:
+==19502==    at 0x1330244B: epoll_create1 (syscall-template.S:120)
+==19502==    by 0x189486FA: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x189448AA: event_base_new_with_config (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==19502==    by 0x188AB0D7: opal_event_base_create (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x188AB1E8: opal_event_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x187B5120: opal_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==19502==    by 0x108FA0E7: ompi_rte_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x108FF49F: ??? (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x109002C3: ompi_mpi_instance_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x108F718F: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0x10931627: PMPI_Init_thread (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==19502==    by 0xF8FB446: PetscInitialize (in /usr/lib/x86_64-linux-gnu/libpetsc_real.so.3.24.4)
+==19502==    by 0xEFC4668: PetscSetupUtils::InitialisePetsc() (PetscSetupUtils.cpp:80)
+==19502==    by 0xEFC46B7: PetscSetupUtils::CommonSetup() (PetscSetupUtils.cpp:88)
+==19502==    by 0x405A843: PetscSetup::setUpWorld() (FakePetscSetup.hpp:70)
+==19502==    by 0x40545E1: CxxTest::RealWorldDescription::setUp() (RealDescriptions.cpp:266)
+==19502==    by 0x40579FE: CxxTest::TestRunner::runWorld() (TestRunner.h:43)
+==19502==    by 0x4057822: CxxTest::TestRunner::runAllTests(CxxTest::TestListener&) (TestRunner.h:23)
+==19502==    by 0x4057FCB: CxxTest::ErrorFormatter::run() (ErrorFormatter.h:47)
+==19502==    by 0x4052609: main (TestCreatingAndUsingANewCellMutationStateTutorial.cpp:19)
+==19502== 
+{
+   <insert_a_suppression_name_here>
+   CoreError:FdNotClosed
+   fun:epoll_create1
+   obj:/usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1
+   fun:event_base_new_with_config
+   fun:opal_event_base_create
+   fun:opal_event_init
+   fun:opal_init
+   fun:ompi_rte_init
+   obj:/usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7
+   fun:ompi_mpi_instance_init
+   fun:ompi_mpi_init
+   fun:PMPI_Init_thread
+   fun:PetscInitialize
+   fun:_ZN15PetscSetupUtils15InitialisePetscEv
+   fun:_ZN15PetscSetupUtils11CommonSetupEv
+   fun:_ZN10PetscSetup10setUpWorldEv
+   fun:_ZN7CxxTest20RealWorldDescription5setUpEv
+   fun:_ZN7CxxTest10TestRunner8runWorldEv
+   fun:_ZN7CxxTest10TestRunner11runAllTestsERNS_12TestListenerE
+   fun:_ZN7CxxTest14ErrorFormatter3runEv
+   fun:main
+}
+==19502== 
+==19502== HEAP SUMMARY:
+==19502==     in use at exit: 128,999 bytes in 934 blocks
+==19502==   total heap usage: 152,631 allocs, 151,697 frees, 28,605,458 bytes allocated
+==19502== 
+==19502== LEAK SUMMARY:
+==19502==    definitely lost: 0 bytes in 0 blocks
+==19502==    indirectly lost: 0 bytes in 0 blocks
+==19502==      possibly lost: 0 bytes in 0 blocks
+==19502==    still reachable: 12,021 bytes in 45 blocks
+==19502==         suppressed: 116,978 bytes in 889 blocks
+==19502== Reachable blocks (those to which a pointer was found) are not shown.
+==19502== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==19502== 
+==19502== For lists of detected and suppressed errors, rerun with: -s
+==19502== ERROR SUMMARY: 5 errors from 5 contexts (suppressed: 33 from 33)
