@@ -1,0 +1,268 @@
+==18755== Memcheck, a memory error detector
+==18755== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==18755== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==18755== Command: /home/runner/work/Chaste/Chaste/Chaste/chaste-build-dir/heart/test/TestCardiacSimulationArchiver -malloc_debug -malloc_dump -memory_info
+==18755== Parent PID: 16341
+==18755== 
+==18755== 
+==18755== FILE DESCRIPTORS: 11 open (6 inherited) at exit.
+==18755== Open file descriptor 10: /dev/shm/open_mpi.0000
+==18755==    at 0xE2034B6: __open_nocancel (open64_nocancel.c:39)
+==18755==    by 0xE187A03: shm_open@@GLIBC_2.34 (shm_open.c:46)
+==18755==    by 0x137C889E: opal_shmem_posix_shm_open (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x137C8A71: ??? (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x137C7C38: ??? (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x137C7F97: opal_shmem_base_select (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x13697159: opal_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0xE5410E7: ompi_rte_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE54649F: ??? (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE5472C3: ompi_mpi_instance_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE53E18F: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE578627: PMPI_Init_thread (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0x89B1446: PetscInitialize (in /usr/lib/x86_64-linux-gnu/libpetsc_real.so.3.24.4)
+==18755==    by 0xDDE5610: PetscSetupUtils::InitialisePetsc() (PetscSetupUtils.cpp:80)
+==18755==    by 0xDDE565F: PetscSetupUtils::CommonSetup() (PetscSetupUtils.cpp:88)
+==18755==    by 0x41456B4: PetscSetup::setUpWorld() (PetscSetupAndFinalize.hpp:61)
+==18755==    by 0x413DC51: CxxTest::RealWorldDescription::setUp() (RealDescriptions.cpp:266)
+==18755==    by 0x4141D3E: CxxTest::TestRunner::runWorld() (TestRunner.h:43)
+==18755==    by 0x4141B62: CxxTest::TestRunner::runAllTests(CxxTest::TestListener&) (TestRunner.h:23)
+==18755==    by 0x414230B: CxxTest::ErrorFormatter::run() (ErrorFormatter.h:47)
+==18755==    by 0x413BA79: main (TestCardiacSimulationArchiver.cpp:19)
+==18755== 
+{
+   <insert_a_suppression_name_here>
+   CoreError:FdNotClosed
+   fun:__open_nocancel
+   fun:shm_open@@GLIBC_2.34
+   fun:opal_shmem_posix_shm_open
+   obj:/usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5
+   obj:/usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5
+   fun:opal_shmem_base_select
+   fun:opal_init
+   fun:ompi_rte_init
+   obj:/usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7
+   fun:ompi_mpi_instance_init
+   fun:ompi_mpi_init
+   fun:PMPI_Init_thread
+   fun:PetscInitialize
+   fun:_ZN15PetscSetupUtils15InitialisePetscEv
+   fun:_ZN15PetscSetupUtils11CommonSetupEv
+   fun:_ZN10PetscSetup10setUpWorldEv
+   fun:_ZN7CxxTest20RealWorldDescription5setUpEv
+   fun:_ZN7CxxTest10TestRunner8runWorldEv
+   fun:_ZN7CxxTest10TestRunner11runAllTestsERNS_12TestListenerE
+   fun:_ZN7CxxTest14ErrorFormatter3runEv
+   fun:main
+}
+==18755== Open file descriptor 9:
+==18755==    at 0xE21194B: eventfd (syscall-template.S:120)
+==18755==    by 0x13828188: evutil_eventfd_ (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x13826395: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x13826704: evthread_make_base_notifiable (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x138269F1: event_base_new_with_config (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x1378D0D7: opal_event_base_create (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x1378D1E8: opal_event_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x13697120: opal_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0xE5410E7: ompi_rte_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE54649F: ??? (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE5472C3: ompi_mpi_instance_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE53E18F: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE578627: PMPI_Init_thread (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0x89B1446: PetscInitialize (in /usr/lib/x86_64-linux-gnu/libpetsc_real.so.3.24.4)
+==18755==    by 0xDDE5610: PetscSetupUtils::InitialisePetsc() (PetscSetupUtils.cpp:80)
+==18755==    by 0xDDE565F: PetscSetupUtils::CommonSetup() (PetscSetupUtils.cpp:88)
+==18755==    by 0x41456B4: PetscSetup::setUpWorld() (PetscSetupAndFinalize.hpp:61)
+==18755==    by 0x413DC51: CxxTest::RealWorldDescription::setUp() (RealDescriptions.cpp:266)
+==18755==    by 0x4141D3E: CxxTest::TestRunner::runWorld() (TestRunner.h:43)
+==18755==    by 0x4141B62: CxxTest::TestRunner::runAllTests(CxxTest::TestListener&) (TestRunner.h:23)
+==18755==    by 0x414230B: CxxTest::ErrorFormatter::run() (ErrorFormatter.h:47)
+==18755==    by 0x413BA79: main (TestCardiacSimulationArchiver.cpp:19)
+==18755== 
+{
+   <insert_a_suppression_name_here>
+   CoreError:FdNotClosed
+   fun:eventfd
+   fun:evutil_eventfd_
+   obj:/usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1
+   fun:evthread_make_base_notifiable
+   fun:event_base_new_with_config
+   fun:opal_event_base_create
+   fun:opal_event_init
+   fun:opal_init
+   fun:ompi_rte_init
+   obj:/usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7
+   fun:ompi_mpi_instance_init
+   fun:ompi_mpi_init
+   fun:PMPI_Init_thread
+   fun:PetscInitialize
+   fun:_ZN15PetscSetupUtils15InitialisePetscEv
+   fun:_ZN15PetscSetupUtils11CommonSetupEv
+   fun:_ZN10PetscSetup10setUpWorldEv
+   fun:_ZN7CxxTest20RealWorldDescription5setUpEv
+   fun:_ZN7CxxTest10TestRunner8runWorldEv
+   fun:_ZN7CxxTest10TestRunner11runAllTestsERNS_12TestListenerE
+   fun:_ZN7CxxTest14ErrorFormatter3runEv
+   fun:main
+}
+==18755== Open file descriptor 8:
+==18755==    at 0xE20223B: pipe2 (syscall-template.S:120)
+==18755==    by 0x13827F87: evutil_make_internal_pipe_ (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x1382A579: evsig_init_ (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x1382A774: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x138268AA: event_base_new_with_config (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x1378D0D7: opal_event_base_create (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x1378D1E8: opal_event_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x13697120: opal_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0xE5410E7: ompi_rte_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE54649F: ??? (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE5472C3: ompi_mpi_instance_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE53E18F: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE578627: PMPI_Init_thread (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0x89B1446: PetscInitialize (in /usr/lib/x86_64-linux-gnu/libpetsc_real.so.3.24.4)
+==18755==    by 0xDDE5610: PetscSetupUtils::InitialisePetsc() (PetscSetupUtils.cpp:80)
+==18755==    by 0xDDE565F: PetscSetupUtils::CommonSetup() (PetscSetupUtils.cpp:88)
+==18755==    by 0x41456B4: PetscSetup::setUpWorld() (PetscSetupAndFinalize.hpp:61)
+==18755==    by 0x413DC51: CxxTest::RealWorldDescription::setUp() (RealDescriptions.cpp:266)
+==18755==    by 0x4141D3E: CxxTest::TestRunner::runWorld() (TestRunner.h:43)
+==18755==    by 0x4141B62: CxxTest::TestRunner::runAllTests(CxxTest::TestListener&) (TestRunner.h:23)
+==18755==    by 0x414230B: CxxTest::ErrorFormatter::run() (ErrorFormatter.h:47)
+==18755==    by 0x413BA79: main (TestCardiacSimulationArchiver.cpp:19)
+==18755== 
+{
+   <insert_a_suppression_name_here>
+   CoreError:FdNotClosed
+   fun:pipe2
+   fun:evutil_make_internal_pipe_
+   fun:evsig_init_
+   obj:/usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1
+   fun:event_base_new_with_config
+   fun:opal_event_base_create
+   fun:opal_event_init
+   fun:opal_init
+   fun:ompi_rte_init
+   obj:/usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7
+   fun:ompi_mpi_instance_init
+   fun:ompi_mpi_init
+   fun:PMPI_Init_thread
+   fun:PetscInitialize
+   fun:_ZN15PetscSetupUtils15InitialisePetscEv
+   fun:_ZN15PetscSetupUtils11CommonSetupEv
+   fun:_ZN10PetscSetup10setUpWorldEv
+   fun:_ZN7CxxTest20RealWorldDescription5setUpEv
+   fun:_ZN7CxxTest10TestRunner8runWorldEv
+   fun:_ZN7CxxTest10TestRunner11runAllTestsERNS_12TestListenerE
+   fun:_ZN7CxxTest14ErrorFormatter3runEv
+   fun:main
+}
+==18755== Open file descriptor 7:
+==18755==    at 0xE20223B: pipe2 (syscall-template.S:120)
+==18755==    by 0x13827F87: evutil_make_internal_pipe_ (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x1382A579: evsig_init_ (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x1382A774: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x138268AA: event_base_new_with_config (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x1378D0D7: opal_event_base_create (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x1378D1E8: opal_event_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x13697120: opal_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0xE5410E7: ompi_rte_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE54649F: ??? (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE5472C3: ompi_mpi_instance_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE53E18F: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE578627: PMPI_Init_thread (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0x89B1446: PetscInitialize (in /usr/lib/x86_64-linux-gnu/libpetsc_real.so.3.24.4)
+==18755==    by 0xDDE5610: PetscSetupUtils::InitialisePetsc() (PetscSetupUtils.cpp:80)
+==18755==    by 0xDDE565F: PetscSetupUtils::CommonSetup() (PetscSetupUtils.cpp:88)
+==18755==    by 0x41456B4: PetscSetup::setUpWorld() (PetscSetupAndFinalize.hpp:61)
+==18755==    by 0x413DC51: CxxTest::RealWorldDescription::setUp() (RealDescriptions.cpp:266)
+==18755==    by 0x4141D3E: CxxTest::TestRunner::runWorld() (TestRunner.h:43)
+==18755==    by 0x4141B62: CxxTest::TestRunner::runAllTests(CxxTest::TestListener&) (TestRunner.h:23)
+==18755==    by 0x414230B: CxxTest::ErrorFormatter::run() (ErrorFormatter.h:47)
+==18755==    by 0x413BA79: main (TestCardiacSimulationArchiver.cpp:19)
+==18755== 
+{
+   <insert_a_suppression_name_here>
+   CoreError:FdNotClosed
+   fun:pipe2
+   fun:evutil_make_internal_pipe_
+   fun:evsig_init_
+   obj:/usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1
+   fun:event_base_new_with_config
+   fun:opal_event_base_create
+   fun:opal_event_init
+   fun:opal_init
+   fun:ompi_rte_init
+   obj:/usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7
+   fun:ompi_mpi_instance_init
+   fun:ompi_mpi_init
+   fun:PMPI_Init_thread
+   fun:PetscInitialize
+   fun:_ZN15PetscSetupUtils15InitialisePetscEv
+   fun:_ZN15PetscSetupUtils11CommonSetupEv
+   fun:_ZN10PetscSetup10setUpWorldEv
+   fun:_ZN7CxxTest20RealWorldDescription5setUpEv
+   fun:_ZN7CxxTest10TestRunner8runWorldEv
+   fun:_ZN7CxxTest10TestRunner11runAllTestsERNS_12TestListenerE
+   fun:_ZN7CxxTest14ErrorFormatter3runEv
+   fun:main
+}
+==18755== Open file descriptor 5:
+==18755==    at 0xE21244B: epoll_create1 (syscall-template.S:120)
+==18755==    by 0x1382A6FA: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x138268AA: event_base_new_with_config (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==18755==    by 0x1378D0D7: opal_event_base_create (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x1378D1E8: opal_event_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0x13697120: opal_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.80.0.5)
+==18755==    by 0xE5410E7: ompi_rte_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE54649F: ??? (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE5472C3: ompi_mpi_instance_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE53E18F: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0xE578627: PMPI_Init_thread (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7)
+==18755==    by 0x89B1446: PetscInitialize (in /usr/lib/x86_64-linux-gnu/libpetsc_real.so.3.24.4)
+==18755==    by 0xDDE5610: PetscSetupUtils::InitialisePetsc() (PetscSetupUtils.cpp:80)
+==18755==    by 0xDDE565F: PetscSetupUtils::CommonSetup() (PetscSetupUtils.cpp:88)
+==18755==    by 0x41456B4: PetscSetup::setUpWorld() (PetscSetupAndFinalize.hpp:61)
+==18755==    by 0x413DC51: CxxTest::RealWorldDescription::setUp() (RealDescriptions.cpp:266)
+==18755==    by 0x4141D3E: CxxTest::TestRunner::runWorld() (TestRunner.h:43)
+==18755==    by 0x4141B62: CxxTest::TestRunner::runAllTests(CxxTest::TestListener&) (TestRunner.h:23)
+==18755==    by 0x414230B: CxxTest::ErrorFormatter::run() (ErrorFormatter.h:47)
+==18755==    by 0x413BA79: main (TestCardiacSimulationArchiver.cpp:19)
+==18755== 
+{
+   <insert_a_suppression_name_here>
+   CoreError:FdNotClosed
+   fun:epoll_create1
+   obj:/usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1
+   fun:event_base_new_with_config
+   fun:opal_event_base_create
+   fun:opal_event_init
+   fun:opal_init
+   fun:ompi_rte_init
+   obj:/usr/lib/x86_64-linux-gnu/libmpi.so.40.40.7
+   fun:ompi_mpi_instance_init
+   fun:ompi_mpi_init
+   fun:PMPI_Init_thread
+   fun:PetscInitialize
+   fun:_ZN15PetscSetupUtils15InitialisePetscEv
+   fun:_ZN15PetscSetupUtils11CommonSetupEv
+   fun:_ZN10PetscSetup10setUpWorldEv
+   fun:_ZN7CxxTest20RealWorldDescription5setUpEv
+   fun:_ZN7CxxTest10TestRunner8runWorldEv
+   fun:_ZN7CxxTest10TestRunner11runAllTestsERNS_12TestListenerE
+   fun:_ZN7CxxTest14ErrorFormatter3runEv
+   fun:main
+}
+==18755== 
+==18755== HEAP SUMMARY:
+==18755==     in use at exit: 104,959 bytes in 639 blocks
+==18755==   total heap usage: 2,871,743 allocs, 2,871,104 frees, 996,943,755 bytes allocated
+==18755== 
+==18755== LEAK SUMMARY:
+==18755==    definitely lost: 0 bytes in 0 blocks
+==18755==    indirectly lost: 0 bytes in 0 blocks
+==18755==      possibly lost: 0 bytes in 0 blocks
+==18755==    still reachable: 11,997 bytes in 44 blocks
+==18755==         suppressed: 92,962 bytes in 595 blocks
+==18755== Reachable blocks (those to which a pointer was found) are not shown.
+==18755== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==18755== 
+==18755== For lists of detected and suppressed errors, rerun with: -s
+==18755== ERROR SUMMARY: 5 errors from 5 contexts (suppressed: 138 from 34)
